@@ -9,14 +9,10 @@ on:
       - ".editorconfig"
       - ".gitignore"
       - ".gitattributes"
+  # No paths-ignore on pull_request: these checks are required, so they must always report.
   pull_request:
     branches:
       - master
-    paths-ignore:
-      - "**/*.md"
-      - ".editorconfig"
-      - ".gitignore"
-      - ".gitattributes"
   schedule:
     - cron: '0 6 * * 1'  # Every Monday at 06:00 UTC
   workflow_dispatch:
