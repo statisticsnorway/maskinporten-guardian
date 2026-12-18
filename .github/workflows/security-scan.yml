@@ -1,0 +1,25 @@
+name: Security scan
+
+# Reports Trivy findings for the repo and its base image to the section's security dashboard
+# (statisticsnorway/ssb-security-scanner, docs/repo-scan.md). trivy.yml still gates PRs.
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "23 5 * * 1" # Weekly: new CVEs are published without code changes
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: security-scan
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    uses: statisticsnorway/ssb-security-scanner/.github/workflows/scan.yml@feat/reusable-scan-workflow
+    permissions:
+      contents: read
+      id-token: write # Required by the called workflow
+    with:
+      dockerfiles: Dockerfile
