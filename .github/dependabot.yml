@@ -6,3 +6,23 @@ updates:
       interval: monthly
       time: "03:00"
       timezone: Europe/Oslo
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: monthly
+      time: "03:00"
+      timezone: Europe/Oslo
+    groups:
+      maven-dependencies:
+        patterns:
+          - "*"
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+      time: "03:00"
+      timezone: Europe/Oslo
+    groups:
+      github-actions:
+        patterns:
+          - "*"
