@@ -1,0 +1,14 @@
+site_name: 'Maskinporten Guardian'
+site_description: 'Retrieve Maskinporten access tokens from SSB services and trusted users'
+repo_url: https://github.com/statisticsnorway/maskinporten-guardian
+edit_uri: edit/master/doc/
+
+# The docs live in doc/, so the README's image and example paths (doc/img, doc/examples) also work here
+docs_dir: doc
+
+nav:
+  - Home: 'index.md'
+  - Postman examples: 'examples/postman/README.md'
+
+plugins:
+  - techdocs-core
