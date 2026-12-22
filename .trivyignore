@@ -1,7 +1,0 @@
-# Temporary exceptions for trivy.yml. Each entry expires on its exp: date, after which the finding fails the
-# build again. The section's security dashboard still shows these findings.
-
-# glibc privilege escalation (libc-bin, libc6 2.41-12+deb13u4, fixed in 2.41-12+deb13u6) in the distroless
-# base image. No distroless java21-debian13 image with the fix is published yet; remove this entry when
-# Dependabot bumps the base image digest to one that has it.
-CVE-2026-136270 exp:2027-01-08
